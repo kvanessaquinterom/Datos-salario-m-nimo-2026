@@ -1,0 +1,1 @@
+# Datos-salario-m-nimo-2026
