@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salario mínimo y auxilio de transporte, 2017-2026</title>
+<style>
+:root{--bg:#fff;--ink:#111;--muted:#6b6b6b;--line:#ececec;--red:#d0021b;color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:34px 22px 48px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1{border-top:4px solid var(--red);padding-top:22px;font:700 30px/1.15 Georgia,"Times New Roman",serif;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 12px;font-size:15px;max-width:58ch}
+svg{display:block;width:100%;height:auto}
+.cs{transform-box:fill-box;transform-origin:bottom;animation:gy .8s cubic-bezier(.2,.7,.2,1) both}@keyframes gy{from{transform:scaleY(0)}}
+.sk{cursor:pointer}.sk:hover .cs{opacity:.8}
+.card{border-left:4px solid var(--red);background:#f8f8f8;padding:12px 16px;margin:6px 0 14px}
+.card h3{font:400 24px Georgia,serif;margin:0 0 6px}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 14px}.kv div{font-size:12px;color:var(--muted);line-height:1.3}.kv b{display:block;font:400 18px Georgia,serif;color:var(--ink)}
+.ch{display:inline-block;font-size:11px;font-weight:700;padding:1px 9px;border-radius:999px;border:1px solid var(--ink)}.ch.s{background:var(--red);border-color:var(--red);color:#fff}
+.tabs{display:flex;border-bottom:1px solid #ccc;margin:16px 0 16px;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:4px solid transparent;padding:10px 14px;font-weight:700;font-size:15px;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-pressed=true]{border-bottom-color:var(--red)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 10px;align-items:center}.grp{display:flex;gap:6px;flex-wrap:wrap}
+.pill{background:#fff;border:1px solid var(--ink);border-radius:999px;padding:4px 13px;font-size:13px}.pill[aria-pressed=true]{background:var(--ink);color:#fff}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0;max-width:64ch}.note b{color:var(--ink)}
+.tg{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);padding:0 6px;margin-right:6px;vertical-align:1px}
+.mb{transform-box:fill-box;transform-origin:bottom;animation:gy .7s cubic-bezier(.2,.7,.2,1) both;cursor:pointer}.mb.n{transform-origin:top}
+.tk{font-size:10px;fill:var(--muted)}
+.ln{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chart{position:relative}.chart svg{touch-action:pan-y}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#fff;padding:6px 10px;font-size:12px;line-height:1.45;white-space:nowrap;opacity:0;transition:opacity .12s;border-radius:4px}.tip.on{opacity:1}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0 0}.st{border-top:3px solid var(--ink);padding-top:8px}.st.r{border-top-color:var(--red)}.st b{display:block;font:400 28px/1.1 Georgia,serif}.st span{font-size:12px;color:var(--muted);line-height:1.35;display:block}
+.src{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media (max-width:560px){.kv,.sts{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.cs,.mb{animation:none!important}.tip{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Salario mínimo y auxilio de transporte, 2017-2026</h1>
+  <p class="sub">En diez años, el salario mínimo mensual pasó de $737.717 a $1.750.905, y con el auxilio de transporte, a $2.000.000.</p>
+  <div class="ctl"><div class="grp" id="hp"></div></div>
+  <svg viewBox="0 0 640 156" id="hv" role="img" aria-label="Pilas de monedas: el salario mínimo de cada año, de 2017 a 2026, con el auxilio de transporte en rojo encima"></svg>
+  <div class="card" id="cd"></div>
+  <div id="app"></div>
+  <div class="src">Fuente: Ministerio del Trabajo. (*) La tabla original marca con asterisco las cifras de inflación y de incremento real frente a la inflación de vigencia de 2026; la nota no aparece en la imagen. «Cálculo propio» marca operaciones hechas aquí con esas cifras.</div>
+</div>
+<script>
+(function(){
+var $=id=>document.getElementById(id),app=$("app"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* y, salario, aumento, infl. año anterior, real vs año anterior, infl. vigencia, real vs vigencia, acuerdo, decreto, auxilio, incremento auxilio, total, decreto auxilio */
+var D=[[2017,737717,7.00,5.75,1.18,4.09,2.80,"No","2209 de 2016",83140,7.00,820857,"2210 de 2016"],[2018,781242,5.90,4.09,1.74,3.18,2.64,"Sí","2269 de 2017",88211,6.10,869453,"2270 de 2017"],[2019,828116,6.00,3.18,2.73,3.80,2.12,"Sí","2451 de 2018",97032,10.00,925148,"2452 de 2018"],[2020,877803,6.00,3.80,2.12,1.61,4.32,"No","2360 de 2019",102854,6.00,980657,"2361 de 2019"],[2021,908526,3.50,1.61,1.86,5.62,-2.01,"No","1785 de 2020",106454,3.50,1014980,"1786 de 2020"],[2022,1000000,10.07,5.62,4.21,13.12,-2.70,"Sí","1724 de 2021",117172,10.07,1117172,"1725 de 2021"],[2023,1160000,16.00,13.12,2.55,9.28,6.15,"Sí","2613 de 2022",140606,20.00,1300606,"2614 de 2022"],[2024,1300000,12.07,9.28,2.55,5.20,6.53,"No","2292 de 2023",162000,15.22,1462000,"2293 de 2023"],[2025,1423500,9.50,5.20,4.09,5.10,4.19,"No","1572 de 2024",200000,23.46,1623500,"1573 de 2024"],[2026,1750905,23.00,5.10,17.03,6.62,15.36,"No","1469 de 2025",249095,24.55,2000000,"1470 de 2025"]].map(r=>({y:r[0],s:r[1],n:r[2],ia:r[3],ra:r[4],iv:r[5],rv:r[6],ac:r[7],d:r[8],a:r[9],an:r[10],t:r[11],ad:r[12]}));
+var S={tab:"s",y:2017,aux:true,met:"n",ref:"iv",v3:"inc"},auto=0;
+var fm=n=>"$ "+Math.round(n).toLocaleString("es-CO"),p2=n=>(n<0?"−":"")+Math.abs(n).toFixed(2).replace(".",",")+" %";
+var cur=()=>D.find(d=>d.y===S.y);
+var pill=(a,v,l,on)=>'<button class="pill" data-a="'+a+'" data-v="'+v+'" aria-pressed="'+on+'">'+l+"</button>";
+var tab=(v,l)=>'<button class="tab" data-a="tab" data-v="'+v+'" aria-pressed="'+(S.tab===v)+'">'+l+"</button>";
+/* ---- pilas de monedas ---- */
+function hero(anim){
+  var K=96/2000000,g='<defs><pattern id="p1" width="40" height="4" patternUnits="userSpaceOnUse"><rect y=".4" width="40" height="3.2" rx="1.5" fill="#111"/></pattern><pattern id="p2" width="40" height="4" patternUnits="userSpaceOnUse"><rect y=".4" width="40" height="3.2" rx="1.5" fill="#d0021b"/></pattern></defs><line x1="10" x2="630" y1="128" y2="128" stroke="#111" stroke-width="2"/>';
+  D.forEach((d,i)=>{var x=34+i*58,hs=d.s*K,ha=S.aux?d.a*K:0,on=d.y===S.y,dl=anim?i*.08:0;
+    g+='<g class="sk" data-y="'+d.y+'" style="opacity:'+(on?1:.45)+'"><rect x="'+(x-4)+'" y="0" width="48" height="156" fill="transparent"/><rect class="cs" x="'+x+'" y="'+(128-hs)+'" width="40" height="'+hs+'" fill="url(#p1)" style="animation-delay:'+dl+'s"/>'+(S.aux?'<rect class="cs" x="'+x+'" y="'+(128-hs-ha)+'" width="40" height="'+ha+'" fill="url(#p2)" style="animation-delay:'+(dl+.15)+'s"/>':"")+
+      (on?'<text x="'+(x+20)+'" y="'+(122-hs-ha)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#111" font-family="Arial">'+fm(d.s+(S.aux?d.a:0))+"</text>":"")+'<text x="'+(x+20)+'" y="146" text-anchor="middle" font-size="12" font-weight="'+(on?700:400)+'" fill="'+(on?"#d0021b":"#6b6b6b")+'" font-family="Arial">'+d.y+"</text></g>"});
+  $("hv").innerHTML=g;
+  $("hp").innerHTML=pill("aux","1","Con auxilio de transporte",S.aux)+pill("aux","0","Solo salario",!S.aux);
+}
+function card(){
+  var d=cur();
+  $("cd").innerHTML='<h3>'+d.y+'</h3><div class="kv"><div>Salario mínimo<b>'+fm(d.s)+'</b></div><div>Auxilio de transporte<b>'+fm(d.a)+'</b></div><div>Salario más auxilio<b>'+fm(d.t)+'</b></div><div>Aumento nominal<b>'+p2(d.n)+'</b></div><div>Decreto<b style="font-size:15px">'+d.d+'</b></div><div>¿Hubo acuerdo?<b><span class="ch '+(d.ac==="Sí"?"s":"")+'">'+d.ac+"</span></b></div><div>Real frente a la inflación del año anterior<b>"+p2(d.ra)+'</b></div><div>Real frente a la inflación de vigencia<b>'+p2(d.rv)+(d.y===2026?" *":"")+"</b></div></div>";
+}
+/* ---- barras ---- */
+function bars(S1,cols,fmt,lo,hi,star,paired){
+  var L=36,T=22,pw=590,ph=200,n=D.length,gw=pw/n,bw=paired?gw*.34:gw*.58,yz=T+ph*(hi/(hi-lo)),ys=v=>T+ph*(hi-v)/(hi-lo),g="";
+  [0,5,10,15,20].filter(t=>t>=lo&&t<=hi).forEach(t=>g+='<line x1="'+L+'" x2="'+(L+pw)+'" y1="'+ys(t)+'" y2="'+ys(t)+'" stroke="#ececec"/><text class="tk" x="'+(L-6)+'" y="'+(ys(t)+3)+'" text-anchor="end">'+t+"</text>");
+  if(lo<0)g+='<text class="tk" x="'+(L-6)+'" y="'+(ys(lo)+3)+'" text-anchor="end">'+lo+"</text>";
+  D.forEach((d,i)=>{var cx=L+gw*(i+.5),on=d.y===S.y;
+    S1.forEach((a,k)=>{var v=a[i],x=paired?cx+(k?1:-1)*bw/2-bw/2+(k?0:0):cx-bw/2,top=Math.min(ys(v),yz),h=Math.abs(ys(v)-yz),col=paired?cols[k]:(v<0?"#111":on?"#d0021b":"#d4d4d4");
+      if(paired)x=cx+(k?0:-bw);
+      g+='<rect class="mb'+(v<0?" n":"")+'" data-y="'+d.y+'" x="'+x+'" y="'+top+'" width="'+bw+'" height="'+Math.max(1,h)+'" fill="'+col+'" style="animation-delay:'+i*.05+'s"/><text class="tk" x="'+(x+bw/2)+'" y="'+(v<0?top+h+12:top-5)+'" text-anchor="middle" style="fill:#111;font-weight:'+(on?700:400)+'">'+fmt(v)+(star&&d.y===2026&&!paired?"*":"")+"</text>"});
+    g+='<text class="tk" x="'+cx+'" y="'+(T+ph+20)+'" text-anchor="middle" style="'+(on?"fill:#d0021b;font-weight:700":"")+'">'+d.y+"</text>"});
+  g+='<line x1="'+L+'" x2="'+(L+pw)+'" y1="'+yz+'" y2="'+yz+'" stroke="#111" stroke-width="1.5"/>';
+  return'<svg viewBox="0 0 640 262" role="img">'+g+"</svg>";
+}
+var MT={n:["Aumento nominal","n"],ra:["Real frente a la inflación del año anterior","ra"],rv:["Real frente a la inflación del año de vigencia","rv"]};
+function salario(){
+  var k=S.met,v=D.map(d=>d[k]),lo=Math.min(0,Math.floor(Math.min.apply(0,v)/5)*5-(Math.min.apply(0,v)<0?0:0)),hi=25;
+  var h='<div class="ctl"><div class="grp">'+Object.keys(MT).map(m=>pill("met",m,MT[m][0],S.met===m)).join("")+"</div></div>"+bars([v],0,x=>(x<0?"−":"")+Math.abs(x).toFixed(1).replace(".",","),lo<0?-5:0,hi,k==="rv");
+  var big=D.slice().sort((a,b)=>b.n-a.n);
+  h+='<div class="sts"><div class="st r"><b>23,00 %</b><span>El mayor aumento nominal de la serie (2026); el siguiente fue 16,00 % en 2023</span></div><div class="st"><b>+137 %</b><span><span class="tg" style="margin-bottom:2px">Cálculo propio</span>Crecimiento del salario mínimo entre 2017 y 2026 ($737.717 → $1.750.905)</span></div><div class="st"><b>4 de 10</b><span>Años con acuerdo en la concertación: 2018, 2019, 2022 y 2023</span></div></div>';
+  h+='<p class="note">Toca una barra para ver el año. En las barras negras, el salario perdió poder adquisitivo frente a la inflación.'+(k==="rv"?" Las cifras de 2026 llevan asterisco en la tabla original (*).":"")+"</p>";
+  return h;
+}
+/* ---- líneas ---- */
+function chartL(){
+  var L=40,T=14,pw=500,ph=210,n=D.length,ref=S.ref,xs=i=>L+i*pw/(n-1),ys=v=>T+ph-v/25*ph,g="";
+  [0,5,10,15,20,25].forEach(t=>g+='<line x1="'+L+'" x2="'+(L+pw)+'" y1="'+ys(t)+'" y2="'+ys(t)+'" stroke="#ececec"/><text class="tk" x="'+(L-6)+'" y="'+(ys(t)+3)+'" text-anchor="end">'+t+" %</text>");
+  D.forEach((d,i)=>{g+='<text class="tk" x="'+xs(i)+'" y="'+(T+ph+18)+'" text-anchor="middle">'+d.y+"</text>";if(ref==="iv"&&d.rv<0)g+='<rect x="'+(xs(i)-26)+'" y="'+T+'" width="52" height="'+ph+'" fill="#d0021b" opacity=".08"/>'});
+  var S1=D.map((d,i)=>xs(i)+","+ys(d.n)).join("L"),S2=D.map((d,i)=>xs(i)+","+ys(d[ref])).join("L");
+  g+='<path class="ln" id="l1" stroke="#d0021b" d="M'+S1+'"/><path class="ln" id="l2" stroke="#111" d="M'+S2+'"/>';
+  g+='<text x="'+(xs(n-1)+10)+'" y="'+(ys(D[n-1].n)+4)+'" font-size="12" font-weight="700" fill="#d0021b" font-family="Arial">Aumento</text><text x="'+(xs(n-1)+10)+'" y="'+(ys(D[n-1][ref])+4)+'" font-size="12" font-weight="700" fill="#111" font-family="Arial">Inflación</text>';
+  g+='<line id="cl" y1="'+T+'" y2="'+(T+ph)+'" stroke="#111" stroke-dasharray="3 3" style="display:none"/><rect id="hit" x="'+L+'" y="'+T+'" width="'+pw+'" height="'+ph+'" fill="transparent"/>';
+  return{h:'<div class="chart"><svg id="sv" viewBox="0 0 640 250" role="img" aria-label="Aumento nominal frente a la inflación">'+g+'</svg><div class="tip" id="tip"></div></div>',xs:xs,L:L,pw:pw,n:n};
+}
+function inflacion(){
+  var c=chartL(),ref=S.ref;
+  var h='<div class="ctl"><div class="grp">'+pill("ref","ia","Inflación del año anterior",ref==="ia")+pill("ref","iv","Inflación del año de vigencia",ref==="iv")+"</div></div>"+c.h;
+  h+='<p class="note">'+(ref==="iv"?"Las bandas rosadas marcan 2021 y 2022: la inflación del año superó el aumento y el salario perdió poder adquisitivo (−2,01 % y −2,70 %).":"Frente a la inflación del año anterior, que es la referencia al decidir, todos los aumentos fueron reales; el mayor, 17,03 % en 2026.")+" Pasa el cursor sobre la gráfica.</p>";
+  return{h:h,after:()=>{
+    var sv=$("sv");function mv(e){var r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*640,i=Math.max(0,Math.min(c.n-1,Math.round((x-c.L)/c.pw*(c.n-1)))),d=D[i],px=c.xs(i);
+      $("cl").style.display="";$("cl").setAttribute("x1",px);$("cl").setAttribute("x2",px);var t=$("tip");
+      t.innerHTML="<b>"+d.y+"</b><br>Aumento: "+p2(d.n)+"<br>Inflación: "+p2(d[ref])+(d.y===2026&&ref==="iv"?" *":"")+"<br>Real: "+p2(d[ref==="iv"?"rv":"ra"]);t.classList.add("on");t.style.left=Math.max(0,Math.min(sv.clientWidth-t.offsetWidth,px/640*sv.clientWidth+12))+"px";S.y=d.y;card();hero(false)}
+    sv.addEventListener("pointermove",mv);sv.addEventListener("pointerdown",mv);sv.addEventListener("pointerleave",()=>{$("cl").style.display="none";$("tip").classList.remove("on")});
+    if(!reduce)["l1","l2"].forEach((id,k)=>{var p=$(id),l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l;p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.2s ease "+k*.15+"s";p.style.strokeDashoffset=0})}};
+}
+/* ---- auxilio ---- */
+function auxilio(){
+  var inc=S.v3==="inc",f1=x=>x.toFixed(1).replace(".",","),sh=D.map(d=>d.a/d.t*100);
+  var h='<div class="ctl"><div class="grp">'+pill("v3","inc","Aumento: salario y auxilio",inc)+pill("v3","sh","Peso del auxilio en el total",!inc)+"</div></div>";
+  if(inc)h+='<div style="display:flex;gap:14px;font-size:12px;color:#6b6b6b;margin-bottom:4px"><span><i style="display:inline-block;width:10px;height:10px;background:#111;margin-right:5px"></i>Salario mínimo</span><span><i style="display:inline-block;width:10px;height:10px;background:#d0021b;margin-right:5px"></i>Auxilio de transporte</span></div>'+bars([D.map(d=>d.n),D.map(d=>d.an)],["#111","#d0021b"],x=>f1(x),0,28,false,true)+'<div class="sts"><div class="st r"><b>6 de 10</b><span><span class="tg" style="margin-bottom:2px">Cálculo propio</span>Años en que el auxilio subió más que el salario (2018, 2019, 2023 a 2026); en los otros 4 subieron igual</span></div><div class="st"><b>24,55 %</b><span>Aumento del auxilio en 2026, frente a 23,00 % del salario</span></div><div class="st"><b>23,46 %</b><span>Aumento del auxilio en 2025, cuando el salario subió 9,50 %</span></div></div>';
+  else h+=bars([sh],0,x=>f1(x),0,16,false,false)+'<div class="sts"><div class="st"><b>10,1 %</b><span>Peso del auxilio en 2017</span></div><div class="st r"><b>12,5 %</b><span>Peso en 2026</span></div><div class="st"><b>$ 249.095</b><span>Auxilio de 2026, de los $2.000.000 totales</span></div></div><p class="note"><span class="tg">Cálculo propio</span>Participación = auxilio ÷ (salario + auxilio).</p>';
+  return h+'<p class="note">En 2026, el salario mínimo con auxilio suma $2.000.000: $1.750.905 más $249.095.</p>';
+}
+function render(){
+  var o=S.tab==="s"?salario():S.tab==="i"?inflacion():auxilio();
+  app.innerHTML='<div class="tabs">'+tab("s","Salario mínimo")+tab("i","Frente a la inflación")+tab("a","Auxilio de transporte")+"</div>"+(o.h||o);
+  if(o.after)o.after();
+}
+document.addEventListener("click",e=>{
+  var s=e.target.closest(".sk,.mb");
+  if(s&&s.dataset.y){clearInterval(auto);S.y=+s.dataset.y;hero(false);card();if(S.tab!=="i")render();return}
+  var b=e.target.closest("[data-a]");if(!b)return;
+  var a=b.dataset.a,v=b.dataset.v;clearInterval(auto);
+  if(a==="aux"){S.aux=v==="1";hero(false)}else{S[a==="tab"?"tab":a]=v;render()}
+});
+S.tab="s";hero(true);card();render();
+if(!reduce){var k=0;auto=setInterval(()=>{k++;if(k>=D.length){clearInterval(auto);return}S.y=D[k].y;hero(false);card();if(S.tab==="s")render()},1000)}
+else{S.y=2026;hero(false);card()}
+})();
+</script>
+</body>
+</html>
